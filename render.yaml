@@ -1,0 +1,29 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: nemo-ai-api
+    runtime: node
+    rootDir: backend
+    plan: free            # free instances sleep when idle; use "starter" for reliable scheduled notifications
+    region: singapore     # closest to India; change if you prefer
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false       # paste your Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ORIGINS
+        value: "*"        # native apps send no Origin header; tighten if you add a web client
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
