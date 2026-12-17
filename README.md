@@ -1,7 +1,10 @@
 # Nemo AI: personal finance companion
-
 Track income and expenses, set budgets and savings goals, import bank statement PDFs, and chat with **Nemo**, a friendly AI that answers using your real numbers.
 
+## Download Android APK
+You can download and install the latest preview Android APK directly from Expo:
+👉 [Download Nemo AI APK](https://expo.dev/accounts/themanish/projects/nemo-ai/builds/7068fec4-34bf-4976-929a-e227d0e9f936)
+*(Open the link on an Android phone, tap **Install / Download APK**, allow **Install from unknown sources** if prompted, and install.)*
 ```
 nemo-ai/
   backend/   Node + Express + TypeScript + MongoDB (Mongoose) + Gemini
